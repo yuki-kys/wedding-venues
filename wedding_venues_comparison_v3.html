@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>名古屋 結婚式場 候補比較表</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+  :root {
+    --ivory:      #FAF8F4;
+    --gold:       #B89A6A;
+    --gold-lt:    #E8D9BC;
+    --deep:       #2C2A28;
+    --mid:        #5A564F;
+    --hotel:      #2D4A7A;
+    --hotel-lt:   #EEF2FA;
+    --hall:       #3A6B4A;
+    --hall-lt:    #EDF4EF;
+    --demerit:    #7A3030;
+    --demerit-lt: #FDF0F0;
+    --border:     #D9CEB8;
+    --row-alt:    #F5F2EC;
+    --filter-bg:  #1E1C1A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--ivory);
+    color: var(--deep);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  /* ══ ヘッダー ══ */
+  header {
+    background: var(--deep);
+    color: #fff;
+    text-align: center;
+    padding: 28px 20px 20px;
+    letter-spacing: .08em;
+  }
+  header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: .14em;
+  }
+  header p { font-size: 12px; color: #C8BAA4; }
+
+  /* ══ フィルターパネル ══ */
+  .filter-panel {
+    background: var(--filter-bg);
+    padding: 18px 20px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,.35);
+  }
+  .filter-panel-inner {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .filter-title {
+    font-size: 11px;
+    color: var(--gold-lt);
+    letter-spacing: .1em;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .venue-toggle {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .venue-toggle input[type="checkbox"] {
+    display: none;
+  }
+  .venue-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px 4px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all .18s;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .venue-chip.hotel-chip {
+    background: rgba(45,74,122,.35);
+    border-color: rgba(45,74,122,.6);
+    color: #A8C4F0;
+  }
+  .venue-chip.hall-chip {
+    background: rgba(58,107,74,.35);
+    border-color: rgba(58,107,74,.6);
+    color: #A0D4B0;
+  }
+  input[type="checkbox"]:checked + .venue-chip.hotel-chip {
+    background: var(--hotel);
+    border-color: #6899D8;
+    color: #fff;
+    box-shadow: 0 0 0 2px rgba(104,153,216,.35);
+  }
+  input[type="checkbox"]:checked + .venue-chip.hall-chip {
+    background: var(--hall);
+    border-color: #72C490;
+    color: #fff;
+    box-shadow: 0 0 0 2px rgba(114,196,144,.35);
+  }
+  .chip-no {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+  }
+  .filter-sep {
+    width: 1px;
+    height: 24px;
+    background: rgba(255,255,255,.15);
+    margin: 0 4px;
+  }
+  .btn-all, .btn-clear {
+    padding: 4px 14px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    letter-spacing: .04em;
+    transition: background .15s;
+  }
+  .btn-all   { background: var(--gold); color: #fff; }
+  .btn-all:hover { background: #9A7E50; }
+  .btn-clear { background: rgba(255,255,255,.12); color: #ccc; }
+  .btn-clear:hover { background: rgba(255,255,255,.22); }
+  .filter-count {
+    font-size: 11px;
+    color: #999;
+    margin-left: 6px;
+  }
+
+  /* ══ ラップ ══ */
+  .wrapper {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  /* ══ 凡例 ══ */
+  .legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    font-size: 12px;
+    align-items: center;
+  }
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .badge-hotel { background: var(--hotel); color: #fff; }
+  .badge-hall  { background: var(--hall);  color: #fff; }
+
+  /* ══ テーブル外枠 ══ */
+  .tbl-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 3px 18px rgba(0,0,0,.08);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  /* ══ 行ヘッダー ══ */
+  th.row-head {
+    background: var(--deep);
+    color: var(--gold-lt);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+    vertical-align: middle;
+    min-width: 88px;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    border-right: 2px solid var(--gold);
+  }
+
+  /* ══ 列ヘッダー ══ */
+  thead th.venue-head {
+    padding: 14px 10px 12px;
+    vertical-align: top;
+    border-bottom: 2px solid var(--border);
+    border-right: 1px solid var(--border);
+    background: #fff;
+    min-width: 148px;
+    max-width: 165px;
+  }
+  thead th.venue-head.hotel { background: var(--hotel-lt); }
+  thead th.venue-head.hall  { background: var(--hall-lt);  }
+
+  .venue-no {
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Noto Serif JP', serif;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .venue-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .venue-name a { color: inherit; text-decoration: none; }
+  .venue-name a:hover { text-decoration: underline; color: var(--gold); }
+
+  /* ══ データセル ══ */
+  td {
+    padding: 9px 11px;
+    vertical-align: top;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 1.62;
+    min-width: 148px;
+    max-width: 165px;
+  }
+  tr:nth-child(even) td { background: var(--row-alt); }
+  tr:nth-child(even) td.hotel-col { background: #EAF0F9; }
+  tr:nth-child(even) td.hall-col  { background: #E9F2EC; }
+  tr:nth-child(odd)  td.hotel-col { background: #F3F7FD; }
+  tr:nth-child(odd)  td.hall-col  { background: #F2F8F4; }
+
+  /* ══ デメリット行 ══ */
+  tr.demerit-row td {
+    background: var(--demerit-lt) !important;
+    color: var(--demerit);
+    font-size: 11.5px;
+  }
+  tr.demerit-row th.row-head {
+    background: var(--demerit);
+    color: #fff;
+  }
+
+  /* ══ ユーティリティ ══ */
+  .hl   { color: var(--gold);    font-weight: 700; }
+  .good { color: #2D6B3A;        font-weight: 600; }
+  .warn { color: #8B5E00;        font-weight: 600; }
+  .note { font-size: 11px;       color: var(--mid); }
+  .stars{ color: #C8A43A;        letter-spacing: .04em; }
+  .ok   { color: #2D7A40;        font-weight: 700; }
+  .ng   { color: #8B2020;        font-weight: 700; }
+  .cond { color: #8B5E00;        font-weight: 600; font-size: 11px; }
+
+  /* ══ URLボタン ══ */
+  .url-cell { text-align: center; }
+  .url-cell a {
+    display: inline-block;
+    padding: 5px 16px;
+    background: var(--gold);
+    color: #fff;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: .04em;
+    transition: background .18s;
+  }
+  .url-cell a:hover { background: var(--deep); }
+
+  /* ══ 非表示制御 ══ */
+  .col-hidden { display: none; }
+
+  /* ══ 空欄メッセージ ══ */
+  #no-selection-msg {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--mid);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>名古屋 結婚式場 候補比較表</h1>
+  <p>全12会場 ／ ゼクシィ掲載情報をもとに作成　2026年6月現在</p>
+</header>
+
+<!-- ══ フィルターパネル ══ -->
+<div class="filter-panel">
+  <div class="filter-panel-inner">
+    <div class="filter-title">▼ 表示する会場を選択（チェックで絞り込み）<span class="filter-count" id="filter-count"></span></div>
+    <div class="filter-controls">
+      <button class="btn-all" onclick="selectAll()">すべて表示</button>
+      <button class="btn-clear" onclick="clearAll()">すべて解除</button>
+      <div class="filter-sep"></div>
+
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="1" checked><span class="venue-chip hotel-chip"><span class="chip-no">①</span>ストリングス</span></label>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="2" checked><span class="venue-chip hotel-chip"><span class="chip-no">②</span>マリオット</span></label>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="3" checked><span class="venue-chip hotel-chip"><span class="chip-no">③</span>名古屋観光</span></label>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="4" checked><span class="venue-chip hotel-chip"><span class="chip-no">④</span>TIAD</span></label>
+      <div class="filter-sep"></div>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="5" checked><span class="venue-chip hall-chip"><span class="chip-no">⑤</span>KAWABUN</span></label>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="6" checked><span class="venue-chip hall-chip"><span class="chip-no">⑥</span>コンダー</span></label>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="7" checked><span class="venue-chip hall-chip"><span class="chip-no">⑦</span>LAZOR</span></label>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="8" checked><span class="venue-chip hall-chip"><span class="chip-no">⑧</span>ニーズ</span></label>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="9" checked><span class="venue-chip hall-chip"><span class="chip-no">⑨</span>MAISON8</span></label>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="10" checked><span class="venue-chip hall-chip"><span class="chip-no">⑩</span>エルダンジュ</span></label>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="11" checked><span class="venue-chip hall-chip"><span class="chip-no">⑪</span>BLEU LEMAN</span></label>
+      <label class="venue-toggle"><input type="checkbox" class="venue-cb" data-col="12" checked><span class="venue-chip hall-chip"><span class="chip-no">⑫</span>アルカンシエル</span></label>
+    </div>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <div class="legend">
+    <div class="legend-item"><span class="badge badge-hotel">HOTEL</span>ホテル（①〜④）</div>
+    <div class="legend-item"><span class="badge badge-hall">式場</span>専門式場（⑤〜⑫）</div>
+    <div class="legend-item" style="font-size:11px;color:var(--demerit);">⚠ デメリット行は赤背景</div>
+    <div class="legend-item" style="font-size:11px;color:var(--mid);">★ 追加観点（持込条件・貸切・和婚・雨天対応）を追記</div>
+  </div>
+
+  <div id="no-selection-msg">会場を1件以上選択してください</div>
+
+  <div class="tbl-wrap" id="tbl-wrap">
+  <table id="main-table">
+    <thead>
+      <tr>
+        <th class="row-head" style="background:var(--deep);border-bottom:2px solid var(--gold);">比較項目</th>
+        <!-- data-col属性で列番号を管理 -->
+        <th class="venue-head hotel" data-col="1">
+          <span class="venue-no">①</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770074444/" target="_blank">ストリングスホテル NAGOYA</a></span>
+          <span class="badge badge-hotel">HOTEL</span>
+        </th>
+        <th class="venue-head hotel" data-col="2">
+          <span class="venue-no">②</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770008362/" target="_blank">名古屋マリオット アソシアホテル</a></span>
+          <span class="badge badge-hotel">HOTEL</span>
+        </th>
+        <th class="venue-head hotel" data-col="3">
+          <span class="venue-no">③</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770002488/" target="_blank">名古屋観光ホテル</a></span>
+          <span class="badge badge-hotel">HOTEL</span>
+        </th>
+        <th class="venue-head hotel" data-col="4">
+          <span class="venue-no">④</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770087971/" target="_blank">TIAD オートグラフ コレクション</a></span>
+          <span class="badge badge-hotel">HOTEL</span>
+        </th>
+        <th class="venue-head hall" data-col="5">
+          <span class="venue-no">⑤</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770009712/" target="_blank">THE KAWABUN NAGOYA</a></span>
+          <span class="badge badge-hall">式場</span>
+        </th>
+        <th class="venue-head hall" data-col="6">
+          <span class="venue-no">⑥</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770078211/" target="_blank">ザ・コンダーハウス</a></span>
+          <span class="badge badge-hall">式場</span>
+        </th>
+        <th class="venue-head hall" data-col="7">
+          <span class="venue-no">⑦</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770077968/" target="_blank">LAZOR GARDEN NAGOYA</a></span>
+          <span class="badge badge-hall">式場</span>
+        </th>
+        <th class="venue-head hall" data-col="8">
+          <span class="venue-no">⑧</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770076323/" target="_blank">ニーズ名駅</a></span>
+          <span class="badge badge-hall">式場</span>
+        </th>
+        <th class="venue-head hall" data-col="9">
+          <span class="venue-no">⑨</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770088536/" target="_blank">MAISON 8（メゾンエイト）</a></span>
+          <span class="badge badge-hall">式場</span>
+        </th>
+        <th class="venue-head hall" data-col="10">
+          <span class="venue-no">⑩</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770046071/" target="_blank">エルダンジュナゴヤ</a></span>
+          <span class="badge badge-hall">式場</span>
+        </th>
+        <th class="venue-head hall" data-col="11">
+          <span class="venue-no">⑪</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770056945/" target="_blank">BLEU LEMAN 名古屋</a></span>
+          <span class="badge badge-hall">式場</span>
+        </th>
+        <th class="venue-head hall" data-col="12">
+          <span class="venue-no">⑫</span>
+          <span class="venue-name"><a href="https://zexy.net/wedding/c_7770004678/" target="_blank">アルカンシエル luxe mariage</a></span>
+          <span class="badge badge-hall">式場</span>
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <!-- ── 予算 ── -->
+      <tr>
+        <th class="row-head">予算<br><span style="font-size:10px;font-weight:400;">40名目安</span></th>
+        <td class="hotel-col" data-col="1"><span class="hl">217万〜</span><br><span class="note">少人数20名 95万〜</span></td>
+        <td class="hotel-col" data-col="2"><span class="hl">207万〜</span><br><span class="note">少人数30名 213万〜</span></td>
+        <td class="hotel-col" data-col="3"><span class="hl">70名 250〜350万</span><br><span class="note">リニューアル記念40名 231万〜<br>40名通常は要問合</span></td>
+        <td class="hotel-col" data-col="4"><span class="hl">191万〜</span><br><span class="note">少人数30名 164万〜</span></td>
+        <td class="hall-col" data-col="5"><span class="hl">172万〜</span><br><span class="note">少人数30名 124万〜</span></td>
+        <td class="hall-col" data-col="6"><span class="hl">70名 225〜325万</span><br><span class="note">40名参考は要問合</span></td>
+        <td class="hall-col" data-col="7"><span class="hl">179万〜</span></td>
+        <td class="hall-col" data-col="8"><span class="hl">172万〜</span><br><span class="note">少人数30名 89万〜</span></td>
+        <td class="hall-col" data-col="9"><span class="hl">172万〜</span><br><span class="note">少人数20名 89万〜</span></td>
+        <td class="hall-col" data-col="10"><span class="hl">70名 225〜325万</span><br><span class="note">40名参考は要問合</span></td>
+        <td class="hall-col" data-col="11"><span class="hl warn">70名 275〜375万</span><br><span class="note">候補中最高価格帯</span></td>
+        <td class="hall-col" data-col="12"><span class="hl good">163万〜</span><br><span class="note">候補中最安値<br>少人数20名 97万〜</span></td>
+      </tr>
+
+      <!-- ── アクセス ── -->
+      <tr>
+        <th class="row-head">場所・<br>アクセス</th>
+        <td class="hotel-col" data-col="1">名古屋駅 徒歩8分<br><span class="note">シャトルバス2分（毎20〜30分）<br>ささしまライブ駅 徒歩5分</span></td>
+        <td class="hotel-col" data-col="2"><span class="good">名古屋駅直上</span><br><span class="note">JRセントラルタワーズ15F<br>雨でも濡れずアクセス◎</span></td>
+        <td class="hotel-col" data-col="3">伏見駅 徒歩2分<br><span class="note">名古屋駅から車5分<br>駐車場250台無料</span></td>
+        <td class="hotel-col" data-col="4">矢場町駅 徒歩1分<br><span class="note">栄エリア・名駅からは遠め</span></td>
+        <td class="hall-col" data-col="5">丸の内駅 徒歩5分<br><span class="note">名古屋駅からタクシー5分</span></td>
+        <td class="hall-col" data-col="6">伏見駅 徒歩4分<br><span class="note">名古屋駅からタクシー5分</span></td>
+        <td class="hall-col" data-col="7">名古屋駅 徒歩7分<br><span class="note">近鉄・名鉄から5分</span></td>
+        <td class="hall-col" data-col="8"><span class="good">名古屋駅 徒歩5分</span><br><span class="note">駅3番出口すぐ</span></td>
+        <td class="hall-col" data-col="9"><span class="good">名古屋駅 地下直結5分</span><br><span class="note">ルーセントタワー内<br>雨でも安心</span></td>
+        <td class="hall-col" data-col="10">名古屋駅 徒歩8分</td>
+        <td class="hall-col" data-col="11"><span class="good">名古屋駅 徒歩3分</span><br><span class="note">10番出口すぐ</span></td>
+        <td class="hall-col" data-col="12">名古屋駅 徒歩5分<br><span class="note">地下街直結</span></td>
+      </tr>
+
+      <!-- ── タイプ ── -->
+      <tr>
+        <th class="row-head">会場<br>タイプ</th>
+        <td class="hotel-col" data-col="1">ホテル<br><span class="note">ベストブライダルグループ</span></td>
+        <td class="hotel-col" data-col="2">国際ブランドホテル<br><span class="note">世界的マリオット系列</span></td>
+        <td class="hotel-col" data-col="3">老舗ホテル<br><span class="note">1936年開業・開業90年<br>リニューアル進行中</span></td>
+        <td class="hotel-col" data-col="4">ラグジュアリーホテル<br><span class="note">マリオット系列<br>ミシュランキー2年連続</span></td>
+        <td class="hall-col" data-col="5">専門式場<br><span class="note">Plan Do Seeグループ</span></td>
+        <td class="hall-col" data-col="6">専門式場<br><span class="note">Plan Do See<br>1日1組完全貸切</span></td>
+        <td class="hall-col" data-col="7">専門式場<br><span class="note">オンザページグループ</span></td>
+        <td class="hall-col" data-col="8">専門式場<br><span class="note">T&amp;G WEDDING</span></td>
+        <td class="hall-col" data-col="9">専門式場<br><span class="note">オー・ド・ヴィーグループ</span></td>
+        <td class="hall-col" data-col="10">専門式場</td>
+        <td class="hall-col" data-col="11">専門式場<br><span class="note">BRASSグループ<br>オリコン顧客満足No.1</span></td>
+        <td class="hall-col" data-col="12">専門式場<br><span class="note">アルカンシエルグループ</span></td>
+      </tr>
+
+      <!-- ── キャパ ── -->
+      <tr>
+        <th class="row-head">着席<br>キャパ</th>
+        <td class="hotel-col" data-col="1">2〜180名</td>
+        <td class="hotel-col" data-col="2">2〜480名<br><span class="note">立食〜1500名</span></td>
+        <td class="hotel-col" data-col="3">2〜450名<br><span class="note">立食〜800名</span></td>
+        <td class="hotel-col" data-col="4">30〜160名</td>
+        <td class="hall-col" data-col="5">4〜120名</td>
+        <td class="hall-col" data-col="6">6〜120名</td>
+        <td class="hall-col" data-col="7">6〜146名</td>
+        <td class="hall-col" data-col="8">20〜120名</td>
+        <td class="hall-col" data-col="9">10〜122名</td>
+        <td class="hall-col" data-col="10">10〜140名</td>
+        <td class="hall-col" data-col="11">2〜120名</td>
+        <td class="hall-col" data-col="12">4〜120名</td>
+      </tr>
+
+      <!-- ── 料理 ── -->
+      <tr>
+        <th class="row-head">料理</th>
+        <td class="hotel-col" data-col="1">フレンチ 12,100〜18,700円<br><span class="note">シェフが生産者を直接訪問<br>和のエッセンスも</span></td>
+        <td class="hotel-col" data-col="2">三國清三シェフ監修<br>フレンチ 18,000円〜<br><span class="note">和食・和洋折衷も可<br>候補中最高単価</span></td>
+        <td class="hotel-col" data-col="3">フレンチ 11,000〜24,200円<br>和洋・フレンチ懐石<br><span class="note">地産地消テーマ<br>持込無料◎</span></td>
+        <td class="hotel-col" data-col="4">ホテルフレンチ<br><span class="note">黒毛和牛・キャビア<br>ミシュランキー受賞</span></td>
+        <td class="hall-col" data-col="5">和テイスト創作<br><span class="note">鰻の土鍋ご飯<br>イセエビ雲丹味噌<br>NY姉妹店ミシュラン3年★</span></td>
+        <td class="hall-col" data-col="6">フレンチ<br><span class="note">ミシュラン姉妹店(NY)<br>近江牛・フカヒレ</span></td>
+        <td class="hall-col" data-col="7">フルオーダー<br>フリーキュイジーヌ<br><span class="note">シェフと1から創作<br>記念日再現レシピ保管</span></td>
+        <td class="hall-col" data-col="8">レストラン発祥<br><span class="note">飛騨牛・オマール海老<br>オープンキッチン演出</span></td>
+        <td class="hall-col" data-col="9">フルオーダー<br><span class="note">A5飛騨牛<br>料理口コミ8年連続No.1<br>シェフと直接打合せ</span></td>
+        <td class="hall-col" data-col="10">フルオーダー<br><span class="note">パティシエW杯2025優勝<br>ミシュラン経験シェフ<br>名古屋仏料理研究会会長</span></td>
+        <td class="hall-col" data-col="11">創作フレンチ<br><span class="note">旬食材・完全手作り<br>ソース一滴まで自家製<br>オープンキッチン</span></td>
+        <td class="hall-col" data-col="12">フレンチ 14,850円〜<br><span class="note">和洋ゲスト当日選択可<br>名古屋名物対応</span></td>
+      </tr>
+
+      <!-- ── 挙式・演出 ── -->
+      <tr>
+        <th class="row-head">挙式・<br>演出</th>
+        <td class="hotel-col" data-col="1">アートグレイス大聖堂<br>（130年・本格ステンドグラス）<br>マグノリアチャペル<br>The Library<br><span class="note">貸切6邸宅・ルーフトップG</span></td>
+        <td class="hotel-col" data-col="2">チャペル3×バンケット6<br>（16〜51階）<br>神殿（熱田神宮神官）<br>スカイストリートW<br><span class="note">プロジェクションマッピング<br>地上210m絶景</span></td>
+        <td class="hotel-col" data-col="3">独立型礼拝堂（天井高9m）<br>館内神殿（多賀大社）<br>若宮八幡社（提携神社）<br><span class="note">NAGO・AKEBONO<br>サロンエスコフィエ<br>2025〜26年リニューアル中</span></td>
+        <td class="hotel-col" data-col="4">木と光のチャペル<br>（天井高10m・2500灯）<br>フロア貸切3会場<br>ガーデン<br><span class="note">2泊3日宿泊型W</span></td>
+        <td class="hall-col" data-col="5">チャペル（滝&amp;ステンドグラス<br>2024リニューアル）<br>石舞台神前式<br>ガーデンテラス<br><span class="note">生演奏・聖歌隊</span></td>
+        <td class="hall-col" data-col="6">天空チャペル（6F）<br>大階段<br>ルーフトップテラス<br><span class="note">1926年竣工旧銀行ビル<br>都市重要建築物</span></td>
+        <td class="hall-col" data-col="7">天井高7mチャペル<br>水×緑ガーデン<br><span class="note">ナイトW・全館貸切<br>タクシーチケット付</span></td>
+        <td class="hall-col" data-col="8">幻想的チャペル<br>大階段入場<br>全天候型インナーガーデン<br><span class="note">子連れ対応◎</span></td>
+        <td class="hall-col" data-col="9">地上180m天空チャペル<br>（名古屋城眺望）<br>ガーデン付邸宅<br><span class="note">ナイトW・バリアフリー</span></td>
+        <td class="hall-col" data-col="10">天井高15m光のチャペル<br>全天候型ガーデン<br><span class="note">ペット参加OK<br>愛犬リング演出</span></td>
+        <td class="hall-col" data-col="11">オペラシアター型チャペル<br>ガーデンテラス<br><span class="note">バルーンリリース<br>ペット歓迎・ナイトW</span></td>
+        <td class="hall-col" data-col="12">白亜チャペル<br>（バージンロード色変更可）<br>青空貸切セレモニー<br><span class="note">4会場から選択<br>ウエルカムパーティ+30分</span></td>
+      </tr>
+
+      <!-- ★ 追加観点①：貸切 or 複数組稼働 -->
+      <tr>
+        <th class="row-head">★ 貸切<br>稼働</th>
+        <td class="hotel-col" data-col="1"><span class="warn">複数組稼働あり</span><br><span class="note">邸宅ごとに分かれるため<br>実質干渉は少なめ</span></td>
+        <td class="hotel-col" data-col="2"><span class="warn">複数組稼働あり</span><br><span class="note">大型ホテルのため<br>フロアを分けて対応</span></td>
+        <td class="hotel-col" data-col="3"><span class="warn">複数組稼働あり</span><br><span class="note">複数バンケットを保有</span></td>
+        <td class="hotel-col" data-col="4"><span class="warn">複数組稼働あり</span><br><span class="note">3会場を保有</span></td>
+        <td class="hall-col" data-col="5"><span class="ok">貸切寄り</span><br><span class="note">会場数が限定的</span></td>
+        <td class="hall-col" data-col="6"><span class="ok good">1日1組 完全貸切</span><br><span class="note">旧銀行ビル全館占有</span></td>
+        <td class="hall-col" data-col="7"><span class="ok good">1組全館貸切</span></td>
+        <td class="hall-col" data-col="8"><span class="warn">土日祝 2組稼働</span><br><span class="note">平日は1組</span></td>
+        <td class="hall-col" data-col="9"><span class="ok">貸切寄り</span><br><span class="note">3会場保有だが小規模</span></td>
+        <td class="hall-col" data-col="10"><span class="ok">貸切寄り</span></td>
+        <td class="hall-col" data-col="11"><span class="ok">貸切寄り</span></td>
+        <td class="hall-col" data-col="12"><span class="warn">複数組稼働あり</span><br><span class="note">4スタイル・複数会場</span></td>
+      </tr>
+
+      <!-- ★ 追加観点②：持込条件 -->
+      <tr>
+        <th class="row-head">★ 持込<br>条件</th>
+        <td class="hotel-col" data-col="1"><span class="note">衣裳：不可<br>引出物：不可<br>ペーパー・小物：無料</span></td>
+        <td class="hotel-col" data-col="2"><span class="warn">衣裳：有料<br></span><span class="note">新郎3.3万／新婦5.5万<br>引出物：有料（550円/点）</span></td>
+        <td class="hotel-col" data-col="3"><span class="good ok">衣裳・引出物・<br>カメラマン・司会<br>ブーケ・美容師<br>すべて無料</span></td>
+        <td class="hotel-col" data-col="4"><span class="note">詳細は要問合</span></td>
+        <td class="hall-col" data-col="5"><span class="note">詳細は要問合</span></td>
+        <td class="hall-col" data-col="6"><span class="note">詳細は要問合</span></td>
+        <td class="hall-col" data-col="7"><span class="note">詳細は要問合</span></td>
+        <td class="hall-col" data-col="8"><span class="note">詳細は要問合</span></td>
+        <td class="hall-col" data-col="9"><span class="note">詳細は要問合</span></td>
+        <td class="hall-col" data-col="10"><span class="note">詳細は要問合</span></td>
+        <td class="hall-col" data-col="11"><span class="note">詳細は要問合</span></td>
+        <td class="hall-col" data-col="12"><span class="note">詳細は要問合</span></td>
+      </tr>
+
+      <!-- ★ 追加観点③：和婚対応 -->
+      <tr>
+        <th class="row-head">★ 和婚<br>対応</th>
+        <td class="hotel-col" data-col="1"><span class="warn">神前式なし</span><br><span class="note">教会式・人前式のみ</span></td>
+        <td class="hotel-col" data-col="2"><span class="ok good">館内神殿あり</span><br><span class="note">熱田神宮より神官招聘<br>神前式対応◎</span></td>
+        <td class="hotel-col" data-col="3"><span class="ok good">館内神殿＋提携神社</span><br><span class="note">多賀大社祭神の館内神殿<br>若宮八幡社（提携）<br>仏前式も対応</span></td>
+        <td class="hotel-col" data-col="4"><span class="warn">館内神殿なし</span><br><span class="note">詳細は要問合</span></td>
+        <td class="hall-col" data-col="5"><span class="ok good">石舞台神前式あり</span><br><span class="note">和装撮影スポットも充実</span></td>
+        <td class="hall-col" data-col="6"><span class="warn">教会式中心</span><br><span class="note">詳細は要問合</span></td>
+        <td class="hall-col" data-col="7"><span class="warn">詳細は要問合</span></td>
+        <td class="hall-col" data-col="8"><span class="warn">詳細は要問合</span></td>
+        <td class="hall-col" data-col="9"><span class="warn">詳細は要問合</span></td>
+        <td class="hall-col" data-col="10"><span class="warn">詳細は要問合</span></td>
+        <td class="hall-col" data-col="11"><span class="warn">詳細は要問合</span></td>
+        <td class="hall-col" data-col="12"><span class="warn">詳細は要問合</span></td>
+      </tr>
+
+      <!-- ★ 追加観点④：雨天対応 -->
+      <tr>
+        <th class="row-head">★ 雨天<br>対応</th>
+        <td class="hotel-col" data-col="1"><span class="ok good">シャトルバスあり</span><br><span class="note">ガーデン式は雨天時<br>屋内会場に変更可</span></td>
+        <td class="hotel-col" data-col="2"><span class="ok good">駅直結で完全対応◎</span><br><span class="note">移動中も傘不要</span></td>
+        <td class="hotel-col" data-col="3"><span class="ok good">駅徒歩2分・屋内完結</span><br><span class="note">若宮八幡社は雨天でも<br>渡り廊下で移動可</span></td>
+        <td class="hotel-col" data-col="4"><span class="ok good">駅徒歩1分・屋内完結</span></td>
+        <td class="hall-col" data-col="5"><span class="warn">ガーデン使用時は注意</span><br><span class="note">屋内チャペルへ変更対応</span></td>
+        <td class="hall-col" data-col="6"><span class="ok">屋内中心で対応可</span><br><span class="note">ルーフトップは注意</span></td>
+        <td class="hall-col" data-col="7"><span class="warn">ガーデンW時は注意</span><br><span class="note">屋内チャペルで対応</span></td>
+        <td class="hall-col" data-col="8"><span class="ok good">全天候型インナーG</span><br><span class="note">屋外ガーデンでも<br>インナーGが雨天代替</span></td>
+        <td class="hall-col" data-col="9"><span class="ok good">地下直結・屋内完結◎</span><br><span class="note">雨天の影響ほぼなし</span></td>
+        <td class="hall-col" data-col="10"><span class="ok good">全天候型ガーデンあり</span></td>
+        <td class="hall-col" data-col="11"><span class="ok">屋内中心で対応可</span></td>
+        <td class="hall-col" data-col="12"><span class="ok">屋内中心で対応可</span><br><span class="note">地下街直結で安心</span></td>
+      </tr>
+
+      <!-- ── クチコミ ── -->
+      <tr>
+        <th class="row-head">クチコミ<br>評価</th>
+        <td class="hotel-col" data-col="1"><span class="stars">★4.22</span><br><span class="note">2,226件</span></td>
+        <td class="hotel-col" data-col="2"><span class="stars hl">★4.60</span><br><span class="note">1,827件<br>候補中最高</span></td>
+        <td class="hotel-col" data-col="3"><span class="stars">★4.54</span><br><span class="note">677件</span></td>
+        <td class="hotel-col" data-col="4"><span class="stars">★4.46</span><br><span class="note">603件</span></td>
+        <td class="hall-col" data-col="5"><span class="stars">★4.30</span><br><span class="note">3,706件</span></td>
+        <td class="hall-col" data-col="6"><span class="stars">★4.27</span><br><span class="note">2,119件</span></td>
+        <td class="hall-col" data-col="7"><span class="stars">★4.32</span><br><span class="note">983件</span></td>
+        <td class="hall-col" data-col="8"><span class="stars">★4.49</span><br><span class="note">800件</span></td>
+        <td class="hall-col" data-col="9"><span class="stars">★4.48</span><br><span class="note">574件</span></td>
+        <td class="hall-col" data-col="10"><span class="stars hl">★4.55</span><br><span class="note">1,822件<br>式場候補中最高</span></td>
+        <td class="hall-col" data-col="11"><span class="stars">★4.52</span><br><span class="note">907件</span></td>
+        <td class="hall-col" data-col="12"><span class="stars">★4.50</span><br><span class="note">1,809件</span></td>
+      </tr>
+
+      <!-- ── その他特徴 ── -->
+      <tr>
+        <th class="row-head">その他<br>特徴</th>
+        <td class="hotel-col" data-col="1">式当日宿泊プレゼント(4万相当)<br>ゲスト宿泊30%OFF<br>30ブランド12,000着ドレス<br><span class="note">2026年2月リニューアル</span></td>
+        <td class="hotel-col" data-col="2">ハネムーン宿泊プレゼント<br>ゲスト宿泊優待<br>1万組以上実績<br><span class="note">3daysウエディング提案</span></td>
+        <td class="hotel-col" data-col="3"><span class="good">衣裳・引出物等<br>持込がすべて無料</span><br>駐車場250台無料<br>宿泊257室</td>
+        <td class="hotel-col" data-col="4">ミシュランキー2年連続<br>2泊3日宿泊型W</td>
+        <td class="hall-col" data-col="5">Plan Do Seeグループ<br>NY姉妹店ミシュラン3年★</td>
+        <td class="hall-col" data-col="6"><span class="good">1日1組完全貸切</span><br>旧名古屋銀行ビル<br>（1926年竣工・都市重要建築物）</td>
+        <td class="hall-col" data-col="7"><span class="good">1組全館貸切</span><br>タクシーチケット付<br>料理レシピ永久保管</td>
+        <td class="hall-col" data-col="8">子連れ対応◎<br>ベビールーム・<br>マジックミラー観覧</td>
+        <td class="hall-col" data-col="9"><span class="good">名駅地下直結</span><br>バリアフリー完備</td>
+        <td class="hall-col" data-col="10">ペット参加OK<br>愛犬リング演出<br>パティシエW杯2025優勝</td>
+        <td class="hall-col" data-col="11">オリコン顧客満足No.1G<br>ペット歓迎<br><span class="note">2025年リニューアル完了</span></td>
+        <td class="hall-col" data-col="12">マタニティ対応専門<br>キッズルーム<br>駐車場無料<br><span class="note">2025年8月リニューアル</span></td>
+      </tr>
+
+      <!-- ── デメリット ── -->
+      <tr class="demerit-row">
+        <th class="row-head">⚠ デメリット<br>注意点</th>
+        <td data-col="1">名駅から徒歩8分でシャトルバス必要。複数組稼働の可能性あり。</td>
+        <td data-col="2">料理18,000円〜と最高価格帯。衣裳持込有料（新郎3.3万・新婦5.5万）。引出物持込有料。費用総額が高め。</td>
+        <td data-col="3">名駅から車5分で徒歩困難。伏見駅乗り換えが必要。クチコミ件数が他ホテルに比べ少ない。</td>
+        <td data-col="4">名駅ではなく矢場町エリアのため名駅方面ゲストには不便。最大160名と規模が小さい。</td>
+        <td data-col="5">名古屋駅から直接行けない（丸の内乗り換え必要）。タクシー利用が現実的。</td>
+        <td data-col="6">名古屋駅から伏見乗り換えが必要。40名の参考価格が不明確で予算把握しにくい。</td>
+        <td data-col="7">名古屋駅から徒歩7分とやや遠い。提携ドレスショップが1社のみ。</td>
+        <td data-col="8">土日祝2組稼働で貸切感なし。人気のため予約が取りにくいとの口コミあり。</td>
+        <td data-col="9">ビルオフィス型の立地で非日常感がやや薄い。クチコミ件数が比較的少ない。</td>
+        <td data-col="10">名古屋駅から徒歩8分とやや遠い。40名の参考価格が不明確。</td>
+        <td data-col="11">候補中最も予算が高い（70名275万〜）。40名の参考価格が不明確。</td>
+        <td data-col="12">複数組稼働あり（貸切感が薄い）。4スタイル選択制で会場の独自性が低め。</td>
+      </tr>
+
+      <!-- ── URLリンク ── -->
+      <tr>
+        <th class="row-head">ゼクシィ<br>詳細</th>
+        <td class="hotel-col url-cell" data-col="1"><a href="https://zexy.net/wedding/c_7770074444/" target="_blank">▶ 開く</a></td>
+        <td class="hotel-col url-cell" data-col="2"><a href="https://zexy.net/wedding/c_7770008362/" target="_blank">▶ 開く</a></td>
+        <td class="hotel-col url-cell" data-col="3"><a href="https://zexy.net/wedding/c_7770002488/" target="_blank">▶ 開く</a></td>
+        <td class="hotel-col url-cell" data-col="4"><a href="https://zexy.net/wedding/c_7770087971/" target="_blank">▶ 開く</a></td>
+        <td class="hall-col url-cell" data-col="5"><a href="https://zexy.net/wedding/c_7770009712/" target="_blank">▶ 開く</a></td>
+        <td class="hall-col url-cell" data-col="6"><a href="https://zexy.net/wedding/c_7770078211/" target="_blank">▶ 開く</a></td>
+        <td class="hall-col url-cell" data-col="7"><a href="https://zexy.net/wedding/c_7770077968/" target="_blank">▶ 開く</a></td>
+        <td class="hall-col url-cell" data-col="8"><a href="https://zexy.net/wedding/c_7770076323/" target="_blank">▶ 開く</a></td>
+        <td class="hall-col url-cell" data-col="9"><a href="https://zexy.net/wedding/c_7770088536/" target="_blank">▶ 開く</a></td>
+        <td class="hall-col url-cell" data-col="10"><a href="https://zexy.net/wedding/c_7770046071/" target="_blank">▶ 開く</a></td>
+        <td class="hall-col url-cell" data-col="11"><a href="https://zexy.net/wedding/c_7770056945/" target="_blank">▶ 開く</a></td>
+        <td class="hall-col url-cell" data-col="12"><a href="https://zexy.net/wedding/c_7770004678/" target="_blank">▶ 開く</a></td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div><!-- /tbl-wrap -->
+
+  <p style="margin-top:16px;font-size:11px;color:var(--mid);text-align:right;">
+    ※ 料金・情報はゼクシィ掲載情報をもとに作成（2026年6月現在）。最新情報は各会場へご確認ください。<br>
+    ※ ★マーク行は今回新たに追加した比較観点です。
+  </p>
+</div>
+
+<script>
+(function(){
+  const checkboxes = document.querySelectorAll('.venue-cb');
+  const countEl    = document.getElementById('filter-count');
+  const noMsg      = document.getElementById('no-selection-msg');
+  const tblWrap    = document.getElementById('tbl-wrap');
+
+  function updateTable(){
+    const active = new Set();
+    checkboxes.forEach(cb => { if(cb.checked) active.add(String(cb.dataset.col)); });
+
+    // thead の列
+    document.querySelectorAll('thead th[data-col]').forEach(th => {
+      th.classList.toggle('col-hidden', !active.has(th.dataset.col));
+    });
+    // tbody の列
+    document.querySelectorAll('tbody td[data-col]').forEach(td => {
+      td.classList.toggle('col-hidden', !active.has(td.dataset.col));
+    });
+
+    // カウント表示
+    countEl.textContent = '　' + active.size + ' / 12 件表示中';
+
+    // 0件メッセージ
+    const empty = active.size === 0;
+    noMsg.style.display   = empty ? 'block' : 'none';
+    tblWrap.style.display = empty ? 'none'  : 'block';
+  }
+
+  checkboxes.forEach(cb => cb.addEventListener('change', updateTable));
+
+  window.selectAll = function(){
+    checkboxes.forEach(cb => cb.checked = true);
+    updateTable();
+  };
+  window.clearAll = function(){
+    checkboxes.forEach(cb => cb.checked = false);
+    updateTable();
+  };
+
+  // 初期描画
+  updateTable();
+})();
+</script>
+
+</body>
+</html>
